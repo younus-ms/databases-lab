@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<!--
+  القالب: صفحة HTML واحدة. الأجزاء الستة (الأنماط، محرّك SQLite، الشيفرة الثنائية
+  للمحرّك، طبقة الجلسة، المحرّك الأساسي، المحطات) تُدمج هنا وقت البناء (build.mjs).
+  لا يوجد أي رابط خارجي: لا خطوط من الإنترنت ولا مكتبات — التطبيق يعمل offline.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مختبر قواعد البيانات — Databases Lab</title>
+<meta name="description" content="مئة محطة تدريب تفاعلية على قواعد البيانات، كل محطة قاعدة بيانات حقيقية تعمل داخل الصفحة بمحرّك SQLite. عربي وإنجليزي، ملف واحد بدون إنترنت. A hundred interactive database stations, each running a real SQLite database inside the page. Bilingual, single file, offline.">
+<style>/*{{STYLES}}*/</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><div style="padding:40px;font-family:sans-serif">This lab needs JavaScript. · هذا المختبر يحتاج تشغيل JavaScript.</div></noscript>
+
+<!-- محرّك SQLite المترجم إلى WebAssembly: تعريف الدالة initSqlJs فقط. -->
+<script>/*{{SQLJS}}*/</script>
+<!-- الشيفرة الثنائية للمحرّك (wasm) مضمّنة كـ base64 حتى لا يحتاج الملف أي طلب شبكة. -->
+<script id="sql-wasm-b64" type="text/plain">/*{{WASM}}*/</script>
+<!-- طبقة الجلسة: تشغيل الاستعلامات وقراءة ما فعله المحرّك. -->
+<script>/*{{ENGINE}}*/</script>
+<!-- أدوات التزامن: لاعب الجلستين ولاعب الأقفال. -->
+<script>/*{{SIM}}*/</script>
+<!-- المحرّك الأساسي: اللغة، التنقّل، الفهرس، ولوحة العمل. -->
+<script>/*{{CORE}}*/</script>
+<!-- المحطات: كل ملف يسجّل نفسه عبر LAB.define وقت التحميل. -->
+<script>/*{{STATIONS}}*/</script>
+</body>
+</html>
